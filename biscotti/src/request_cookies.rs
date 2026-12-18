@@ -246,46 +246,6 @@ impl<'cookie> RequestCookies<'cookie> {
         }
         Ok(cookies)
     }
-
-    /// Returns an iterator over the request cookies present in this set.
-    ///
-    /// # Example
-    ///
-    /// ```rust
-    /// use biscotti::{RequestCookies, RequestCookie};
-    ///
-    /// let mut set = RequestCookies::new();
-    ///
-    /// set.append(RequestCookie::new("name1", "value1"));
-    /// set.append(RequestCookie::new("name1", "value2"));
-    /// set.append(RequestCookie::new("name2", "value3"));
-    ///
-    /// let mut count = 0;
-    /// for cookie in set.iter() {
-    ///     match cookie.name() {
-    ///         "name1" => {
-    ///             if cookie.value() == "value1" || cookie.value() == "value2" {
-    ///                 count += 1;
-    ///             }
-    ///         }
-    ///         "name2" => {
-    ///             if cookie.value() == "value3" {
-    ///                 count += 1;
-    ///             }
-    ///         }
-    ///         _ => unreachable!()
-    ///     };
-    /// }
-    ///
-    /// assert_eq!(count, 3);
-    /// ```
-    pub fn iter(&self) -> impl Iterator<Item = RequestCookie<'cookie>> + '_ {
-        self.cookies.iter().flat_map(|(key, values)| {
-            values
-                .iter()
-                .map(|value| RequestCookie::new(key.clone(), value.clone()))
-        })
-    }
 }
 
 #[derive(Debug)]
