@@ -4,6 +4,8 @@ use crate::{ResponseCookie, ResponseCookieId};
 use std::borrow::Cow;
 use std::fmt::Debug;
 
+pub(crate) const UNIX_EPOCH: jiff::Timestamp = jiff::Timestamp::UNIX_EPOCH;
+
 #[derive(Debug, Clone)]
 /// A [`ResponseCookie`] that, when sent to the client,
 /// removes a cookie with the same [`ResponseCookieId`] from the client's machine, if it exists.
@@ -246,7 +248,7 @@ impl<'c> From<RemovalCookie<'c>> for ResponseCookie<'c> {
             c = c.set_path(path);
         }
         // A date in the past to ensure the client removes the cookie.
-        c = c.set_expires(jiff::Timestamp::UNIX_EPOCH.to_zoned(TimeZone::UTC));
+        c = c.set_expires(UNIX_EPOCH.to_zoned(TimeZone::UTC));
         c
     }
 }

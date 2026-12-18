@@ -1,7 +1,7 @@
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Zoned};
 
-use crate::{Expiration, RemovalCookie, ResponseCookieId, SameSite};
+use crate::{Expiration, RemovalCookie, ResponseCookieId, SameSite, removal::UNIX_EPOCH};
 use std::borrow::Cow;
 use std::fmt;
 
@@ -472,6 +472,24 @@ impl<'c> ResponseCookie<'c> {
     #[inline]
     pub fn expires_datetime(&self) -> Option<&Zoned> {
         self.expires.as_ref().and_then(|e| e.datetime())
+    }
+
+    /// Returns `true` if the cookie is a [`RemovalCookie`] or `false` otherwise.
+    ///
+    /// # Example
+    ///
+    /// ```rust
+    /// use biscotti::{ResponseCookies, RemovalCookie, ResponseCookie};
+    ///
+    /// let mut response_cookies = ResponseCookies::new();
+    /// response_cookies.insert(RemovalCookie::new("name"));
+    /// let cookie = response_cookies.get("name").unwrap();
+    /// assert!(cookie.is_removal());
+    /// ```
+    #[inline]
+    pub fn is_removal(&self) -> bool {
+        self.expires_datetime()
+            .is_some_and(|time| *time == UNIX_EPOCH.to_zoned(TimeZone::UTC))
     }
 
     /// Sets the name of `self` to `name`.
