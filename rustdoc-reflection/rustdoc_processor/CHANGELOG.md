@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4](https://github.com/LukeMathWalker/officina/compare/rustdoc_processor-v0.1.3...rustdoc_processor-v0.1.4) - 2026-12-28
+
+### 🐛 Bug Fixes
+
+- _(rustdoc-reflection)_ state format version mismatches as facts ([#55](https://github.com/LukeMathWalker/officina/pull/55)) (by @memark)
+
+### Contributors
+
+- @memark
+
 ## [0.1.3](https://github.com/LukeMathWalker/officina/compare/rustdoc_processor-v0.1.2...rustdoc_processor-v0.1.3) - 2026-11-10
 
 ### 🐛 Bug Fixes

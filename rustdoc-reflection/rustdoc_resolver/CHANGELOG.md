@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4](https://github.com/LukeMathWalker/officina/compare/rustdoc_resolver-v0.1.3...rustdoc_resolver-v0.1.4) - 2026-12-28
+
+### ⚙️ Other
+
+- updated the following local packages: rustdoc_processor
+
 ## [0.1.3](https://github.com/LukeMathWalker/officina/compare/rustdoc_resolver-v0.1.2...rustdoc_resolver-v0.1.3) - 2026-11-10
 
 ### 🐛 Bug Fixes
